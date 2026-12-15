@@ -1,5 +1,25 @@
 # 更新日志
 
+## v1.13.6 —— 2026-12-15
+
+· 连库查询：能跑 DROP TABLE / DROP INDEX 了（生产连接不行）
+  备份表用完要删、建表脚本要先删后建，以前 DROP 一律拦下，只能换工具跑。
+
+· 码上测：入参是内部类的接口也能带出参数
+  @RequestBody Outer.Inner 这种写法（请求类写在另一个类里面）以前参数一个都出不来，
+
+· JSON 工具：转义过的 JSON 能直接解析，字段里套的 JSON 能展开
+  从日志里复制的 {\"code\":0} 这种带反斜杠的 JSON 以前直接解析失败，得自己手工改。
+
+· 连库查询：能直接跑建表语句了
+  以前只收 CREATE TABLE … AS SELECT，手写列的建表被拦，整段建表脚本得换工具跑。
+
+· 连库查询：SQL 里写了方案前缀（ascp.表名）也能改数据了
+  select * from ascp.T_X 查出来后改数据，字段字典把「ascp.T_X」整串当表名查，永远 0 行，提交修改被拦。
+
+> Windows 安装包（推荐）：`CodeNow_1.13.6_x64-setup.exe` · 含 Oracle 11g 客户端：GitHub Release `v1.13.6` 附件 `CHUJU-SQL_1.13.6_x64-setup-oracle11g.exe`（超 100MB，不进 git） · 便携版：`CodeNow_1.13.6_portable.exe`（免安装；不含自动更新）
+> macOS：`CodeNow_1.13.6_aarch64.dmg`（拖进应用程序；未签名时需右键 → 打开）
+
 ## v1.13.5 —— 2026-11-15
 
 · 连库查询：写 SQL 有关键字联想，打 sel 直接带出 SELECT * FROM
@@ -25,7 +45,6 @@
 
 > Windows 安装包（推荐）：`CodeNow_1.13.5_x64-setup.exe` · 含 Oracle 11g 客户端：GitHub Release `v1.13.5` 附件 `CHUJU-SQL_1.13.5_x64-setup-oracle11g.exe`（超 100MB，不进 git） · 便携版：`CodeNow_1.13.5_portable.exe`（免安装；不含自动更新）
 > macOS：`CodeNow_1.13.5_aarch64.dmg`（拖进应用程序；未签名时需右键 → 打开）
-
 ## v1.13.4 —— 2026-11-04
 
 · 日志查看：筛出报错后可「查周边」看前后上下文
@@ -35,8 +54,7 @@
   许可码里带上买家称呼；试用和专业版功能的本机校验更严。
 
 > Windows 安装包（推荐）：`CodeNow_1.13.4_x64-setup.exe` · 含 Oracle 11g 客户端：GitHub Release `v1.13.4` 附件 `CHUJU-SQL_1.13.4_x64-setup-oracle11g.exe`（超 100MB，不进 git） · 便携版：`CodeNow_1.13.4_portable.exe`（免安装；不含自动更新）
-> macOS：`CodeNow_1.13.4_aarch64.dmg`（拖进应用程序；未签名时需右键 → 打开）
-## v1.13.3 —— 2026-11-02
+> macOS：`CodeNow_1.13.4_aarch64.dmg`（拖进应用程序；未签名时需右键 → 打开）## v1.13.3 —— 2026-11-02
 
 · 新增「Redis」页：按前缀分组看键、改值、命令窗口，生产默认只读（新功能）
 

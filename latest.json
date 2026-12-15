@@ -1,15 +1,15 @@
 {
-  "version": "1.13.5",
-  "notes": "· 连库查询：写 SQL 有关键字联想，打 sel 直接带出 SELECT * FROM\n  原来只有 t. 出列、FROM 后出表名，SELECT * FROM、WHERE、ORDER BY 这些都得一个字母一个字母敲。\n\n· 连库查询：点别的表不再冲掉写好的 SQL，点回来自动恢复\n  原来点左侧另一张表，SQL 框直接换成 SELECT *，写了半天的语句就没了：现在离开时记下，点回来就是上次写的。\n\n· 「码上查」菜单按干活顺序重排，去掉「导入表结构」\n  平时直接连库就有表结构，这一页很少用却占着菜单第一项：菜单少一项，要粘建表语句或扫源码时从「查看表结构」右上角进。\n\n· 日志查看：拉日志侧栏可以就地收起，左边留细栏一点展开\n  原来要收起或展开服务器侧栏只能回工具条点「连服务器拉日志」：现在侧栏右上角一点就收，收起后左边留一条细栏，点它再展开。\n\n· 连库查询：加「我的SQL库」按钮，一点跳去挑收藏的 SQL\n  经常要从收藏里拿 SQL 来查，原来得去左侧菜单找：现在 SQL 框上方一点就到，详情里点「去连库查询」又回来。\n\n· 连库查询：双击改多格后一起提交，提交前可撤销\n  原来改一格回车就立刻写库、撤不回：现在改完的格子标黄暂存，改好几格再一起提交，不想要了点「撤销修改」。\n\n· 日志查看：详情卡加「查同线程」，双击记住上次的模式\n  查周边后还要再点「只看同线程」太繁琐：详情卡点「查同线程」一步到位，之后双击别的行也按同线程看。",
-  "pub_date": "2026-11-15T15:49:30.451Z",
+  "version": "1.13.6",
+  "notes": "· 连库查询：能跑 DROP TABLE / DROP INDEX 了（生产连接不行）\n  备份表用完要删、建表脚本要先删后建，以前 DROP 一律拦下，只能换工具跑。\n\n· 码上测：入参是内部类的接口也能带出参数\n  @RequestBody Outer.Inner 这种写法（请求类写在另一个类里面）以前参数一个都出不来，\n\n· JSON 工具：转义过的 JSON 能直接解析，字段里套的 JSON 能展开\n  从日志里复制的 {\\\"code\\\":0} 这种带反斜杠的 JSON 以前直接解析失败，得自己手工改。\n\n· 连库查询：能直接跑建表语句了\n  以前只收 CREATE TABLE … AS SELECT，手写列的建表被拦，整段建表脚本得换工具跑。\n\n· 连库查询：SQL 里写了方案前缀（ascp.表名）也能改数据了\n  select * from ascp.T_X 查出来后改数据，字段字典把「ascp.T_X」整串当表名查，永远 0 行，提交修改被拦。",
+  "pub_date": "2026-12-15T08:54:35.647Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSeE9ZQkdNSGdha1pWWHdaUEg0dzhUcUhoZVk1b0pZakJDQ05TRjZJMzFseHFEQzlZTUFLZExWZ1BlVUJDWE5LZzR6TTdGQjVQNWdQck9GT25ZUERXRzdqYSt1MGxRVHc4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk0NzU3NzA3CWZpbGU6Q29kZU5vd18xLjEzLjVfeDY0LXNldHVwLmV4ZQpIaFBiMnJzRUdwZStBQ3JrOUdYZjMvYW5RamZRZGg3ZENnbnJXcTgzdDFTVEliUG9zZkpBVS9admJBbkN3R25TY3Zjd1JvRmF4UDFVTkp1TVUzRHREUT09Cg==",
-      "url": "https://raw.githubusercontent.com/pdw1988/devtools-releases/main/CodeNow_1.13.5_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSeE9ZQkdNSGdha1RmQU5waDZsRFVEeFFvYWczWWdDc2Y1NmxpSHVtUFZKWlhzcW1NZzhrQkR2Ly96Titsbk1lM1FITWVCZVhPRU5mclhnaEJncnY3U2hRQU9pNzJqdlFZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MzI0ODEyCWZpbGU6Q29kZU5vd18xLjEzLjZfeDY0LXNldHVwLmV4ZQo1SW5lVzhaNnlHVkNWOW9UVW4rY3RLN1JUQnUvUDc3cHIvQjlvaEVGbjRTZzlFcDExZTNJODV2eVhNcmNjalVTZXU1OUhmZzdsaVpqTDM0REd1VXdBdz09Cg==",
+      "url": "https://raw.githubusercontent.com/pdw1988/devtools-releases/main/CodeNow_1.13.6_x64-setup.exe"
     },
     "darwin-aarch64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSeE9ZQkdNSGdha2I5R20zbDd5dHRLa1llRFI0aFZhUmg1bFZadE9oYTdnK0hGSnJKM08zdTRpdFdnUDh2YkZyTXUzWDlMbVlmYlNvR25zOUhkakpuSmVkdVhlbFk2aXdZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk0NzU2NTgzCWZpbGU6Q29kZU5vdy5hcHAudGFyLmd6CjdsM1RlOENObCtrVloxUEFNdUg4K21PTEdCZTUxeXRXMG1RSThJL3F3NFFYQWpmbUhUR1ZKaWVqaWovdWtnSDh0RG5kZ2pmNG8zSUxSTXhDczh2Q0RnPT0K",
-      "url": "https://raw.githubusercontent.com/pdw1988/devtools-releases/main/CodeNow_1.13.5.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSeE9ZQkdNSGdha2ZtckxtWFpWRXZlclpqZ09STGxBOU5KdU5QbFczcXhwRjkvUjlwaW9KWVQvSmJXT2dBeGx5S0ZmUmE0cm5CbWFvMXVhZFZFV0c4UDdzcG9ITnBUMUFzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MzIzOTM2CWZpbGU6Q29kZU5vdy5hcHAudGFyLmd6CkdtNi9jR2Q4YVRHcHNWRURVbWVhZWpMTmNEbkJMaEVQcGhGeGNHU2FndzZwKzlKY0ZHeGsyUUd0czNKcDNtODdlQXFKYkNpZENHN1VTUThjcWF1VkRBPT0K",
+      "url": "https://raw.githubusercontent.com/pdw1988/devtools-releases/main/CodeNow_1.13.6.app.tar.gz"
     }
   }
 }
